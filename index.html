@@ -1,0 +1,35 @@
+<!doctype html>\n<html>\n<head>\n<meta charset='utf-8'/>\n<title>exemple</title>\n<meta name='viewport' content='width=device-width,initial-scale=1' />\n<style>\nbody{font-family:Arial, sans-serif;margin:20px;background:#f9f9f9;}\n</style>\n</head>\n<body>\n<h1 id="top">Site Demo LogicFlow V2</h1>
+<div class="zone">
+<h1>Accueil</h1>
+<h2>Un langage web simple en français</h2>
+<p>Bienvenue sur la page de démonstration.</p>
+<img src="photo.png" alt="image"/>
+<p id="msg">Message affiché ci-dessous:</p>
+<button id="btnClick">Cliquez moi</button>
+<div class="zone">
+<ul>
+<li>Premier</li>
+<li id="item2">Deuxième</li>
+<form id="f1">
+<label for="nom">Nom</label>
+<input type="texte" name="nom" id="nom"/>
+<label for="email">Email</label>
+<input type="email" name="email" id="email"/>
+<button id="btnSend">Envoyer</button>
+</form>
+</ul>
+</div>
+</div>\n<script>\nwindow.LF = {
+  afficher: function(t){ alert(t); },
+  changerTexte: function(id,t){ var e=document.getElementById(id); if(e) e.innerText=t; },
+  allerA: function(url){ window.location.href = url; },
+  cacher: function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; },
+  montrer: function(id){ var e=document.getElementById(id); if(e) e.style.display=''; },
+  ajouterClasse: function(id,c){ var e=document.getElementById(id); if(e) e.classList.add(c); },
+  enleverClasse: function(id,c){ var e=document.getElementById(id); if(e) e.classList.remove(c); }
+};
+
+
+document.getElementById("btnClick").addEventListener('click', function(e){\n    alert("Bonjour depuis LogicFlow V2 !");\n    var el=document.getElementById("msg"); if(el) el.innerText="Texte chang\u00e9 par le bouton";\n});
+
+document.getElementById("btnSend").addEventListener('click', function(e){\n    alert("Envoy\u00e9");\n});\n</script>\n</body>\n</html>
